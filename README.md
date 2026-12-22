@@ -1,16 +1,38 @@
-# notetaking
+# NoteTaking
 
-A new Flutter project.
+A small Flutter practice app for Firebase: user registration and login, plus a screen that creates, lists, updates and deletes items in Cloud Firestore in real time.
 
-## Getting Started
+> **Status:** Practice project from February 2025, not developed further.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Email/password registration and login (Firebase Authentication)
+- CRUD screen: add an item, see the list update live (Firestore stream), edit an item in a dialog, delete an item
+- Bottom navigation with home, CRUD, profile and settings screens
+- English / Turkish language option and light/dark theme
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter, Dart (SDK `^3.6.1`)
+- Firebase: `firebase_core`, `firebase_auth`, `cloud_firestore`
+- `provider`, `flutter_localization`
+
+## Project structure
+
+```text
+lib/
+├── core/       # locale and theme managers
+├── models/     # authentication model
+├── screens/    # home, CRUD, login, register, profile, settings
+└── widget/     # bottom navigation bar
+assets/lang/    # en / tr strings
+```
+
+## Run locally
+
+The app uses the Firebase project configured in `lib/firebase_options.dart`. To use your own project, run `flutterfire configure`, then:
+
+```bash
+flutter pub get
+flutter run
+```
